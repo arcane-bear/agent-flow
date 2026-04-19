@@ -8,6 +8,8 @@
 
 > The HTML export is a single file. Open it in any browser — no server, no build step. Click a step to inspect its input/output, drag to pan, pinch/wheel to zoom, read the Gantt-style timing bar at the bottom.
 
+Part of the [Rapid Claw](https://rapidclaw.dev) open-source agent toolkit.
+
 ---
 
 ## Highlights
@@ -244,6 +246,12 @@ ruff check src tests
 CI runs lint + tests across Python 3.9 – 3.12.
 
 ---
+
+## Learn More
+
+Learn more about [agent workflow orchestration](https://rapidclaw.dev/blog/langgraph-alternatives-easier-to-deploy) on the Rapid Claw blog.
+
+See how [production agent infrastructure](https://rapidclaw.dev) handles multi-step pipelines at scale.
 
 ## License
 
