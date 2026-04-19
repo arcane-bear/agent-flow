@@ -1,0 +1,17 @@
+flowchart TD
+    research(["research<br/><i>mock-llm</i><br/>0ms · 14t"])
+    extract["extract<br/>0ms · 0t"]
+    fan_out[/"fan_out<br/>0ms · 13t"/]
+    quality_gate{"quality_gate<br/>0ms · 0t"}
+    research --> extract
+    extract --> fan_out
+    fan_out --> quality_gate
+    class research ok
+    class extract ok
+    class fan_out ok
+    class quality_gate ok
+    classDef ok fill:#d1fadf,stroke:#12b76a,color:#054f31;
+    classDef err fill:#fee4e2,stroke:#f04438,color:#7a271a;
+    classDef skip fill:#eaecf0,stroke:#98a2b3,color:#344054;
+    classDef run fill:#fef0c7,stroke:#f79009,color:#7a2e0e;
+    classDef pend fill:#f2f4f7,stroke:#d0d5dd,color:#475467;

@@ -1,0 +1,225 @@
+{
+  "flow_name": "research-pipeline",
+  "steps": [
+    {
+      "name": "research",
+      "type": "llm",
+      "depends_on": [],
+      "model": "mock-llm"
+    },
+    {
+      "name": "extract",
+      "type": "transform",
+      "depends_on": [
+        "research"
+      ],
+      "model": null
+    },
+    {
+      "name": "fan_out",
+      "type": "parallel",
+      "depends_on": [
+        "extract"
+      ],
+      "model": null,
+      "branches": [
+        "summarize",
+        "headlines"
+      ]
+    },
+    {
+      "name": "quality_gate",
+      "type": "conditional",
+      "depends_on": [
+        "fan_out"
+      ],
+      "model": null,
+      "branches": {
+        "if_true": "format",
+        "if_false": "fallback"
+      }
+    }
+  ],
+  "run": {
+    "flow_name": "research-pipeline",
+    "run_id": "282f13734cb0",
+    "status": "completed",
+    "error": null,
+    "started_at": 1776563430.25349,
+    "finished_at": 1776563430.2538948,
+    "duration_ms": 0.4048347473144531,
+    "total_tokens": 36,
+    "steps": [
+      {
+        "name": "research",
+        "type": "llm",
+        "depends_on": [],
+        "model": "mock-llm"
+      },
+      {
+        "name": "extract",
+        "type": "transform",
+        "depends_on": [
+          "research"
+        ],
+        "model": null
+      },
+      {
+        "name": "fan_out",
+        "type": "parallel",
+        "depends_on": [
+          "extract"
+        ],
+        "model": null,
+        "branches": [
+          "summarize",
+          "headlines"
+        ]
+      },
+      {
+        "name": "quality_gate",
+        "type": "conditional",
+        "depends_on": [
+          "fan_out"
+        ],
+        "model": null,
+        "branches": {
+          "if_true": "format",
+          "if_false": "fallback"
+        }
+      }
+    ],
+    "results": [
+      {
+        "step_name": "research",
+        "step_type": "llm",
+        "status": "completed",
+        "input": "vector databases for long-context retrieval",
+        "output": {
+          "text": "[mock-llm] Research the topic: vector databases for long-context retrieval. Return 5 bullet",
+          "prompt": "Research the topic: vector databases for long-context retrieval. Return 5 bullet points.",
+          "_tokens": 17,
+          "_model": "mock-llm"
+        },
+        "duration_ms": 0.02004099999999842,
+        "tokens": 17,
+        "model": "mock-llm",
+        "error": null,
+        "started_at": 1776563430.2536068,
+        "finished_at": 1776563430.253628,
+        "metadata": {}
+      },
+      {
+        "step_name": "extract",
+        "step_type": "transform",
+        "status": "completed",
+        "input": {
+          "text": "[mock-llm] Research the topic: vector databases for long-context retrieval. Return 5 bullet",
+          "prompt": "Research the topic: vector databases for long-context retrieval. Return 5 bullet points.",
+          "_tokens": 17,
+          "_model": "mock-llm"
+        },
+        "output": "[mock-llm] Research the topic: vector databases for long-context retrieval. Return 5 bullet",
+        "duration_ms": 0.002832999999993757,
+        "tokens": 0,
+        "model": null,
+        "error": null,
+        "started_at": 1776563430.253633,
+        "finished_at": 1776563430.2536361,
+        "metadata": {}
+      },
+      {
+        "step_name": "fan_out",
+        "step_type": "parallel",
+        "status": "completed",
+        "input": "[mock-llm] Research the topic: vector databases for long-context retrieval. Return 5 bullet",
+        "output": {
+          "results": {
+            "summarize": {
+              "text": "[mock-llm] Summarize in two sentences: vector databases for long-context retrieval",
+              "prompt": "Summarize in two sentences: vector databases for long-context retrieval",
+              "_tokens": 9,
+              "_model": "mock-llm"
+            },
+            "headlines": {
+              "text": "[mock-llm] Turn this into three headlines: vector databases for long-context retrieval",
+              "prompt": "Turn this into three headlines: vector databases for long-context retrieval",
+              "_tokens": 10,
+              "_model": "mock-llm"
+            }
+          },
+          "_tokens": 19,
+          "_metadata": {
+            "branches": [
+              "summarize",
+              "headlines"
+            ]
+          }
+        },
+        "duration_ms": 0.21974999999999079,
+        "tokens": 19,
+        "model": null,
+        "error": null,
+        "started_at": 1776563430.253639,
+        "finished_at": 1776563430.253859,
+        "metadata": {
+          "branches": [
+            "summarize",
+            "headlines"
+          ]
+        }
+      },
+      {
+        "step_name": "quality_gate",
+        "step_type": "conditional",
+        "status": "completed",
+        "input": {
+          "results": {
+            "summarize": {
+              "text": "[mock-llm] Summarize in two sentences: vector databases for long-context retrieval",
+              "prompt": "Summarize in two sentences: vector databases for long-context retrieval",
+              "_tokens": 9,
+              "_model": "mock-llm"
+            },
+            "headlines": {
+              "text": "[mock-llm] Turn this into three headlines: vector databases for long-context retrieval",
+              "prompt": "Turn this into three headlines: vector databases for long-context retrieval",
+              "_tokens": 10,
+              "_model": "mock-llm"
+            }
+          },
+          "_tokens": 19,
+          "_metadata": {
+            "branches": [
+              "summarize",
+              "headlines"
+            ]
+          }
+        },
+        "output": {
+          "branch": "if_true",
+          "output": {
+            "text": "[mock-llm] Format as Markdown: vector databases for long-context retrieval",
+            "prompt": "Format as Markdown: vector databases for long-context retrieval",
+            "_tokens": 8,
+            "_model": "mock-llm"
+          },
+          "_metadata": {
+            "branch": "if_true",
+            "inner_step": "format"
+          }
+        },
+        "duration_ms": 0.029416000000004328,
+        "tokens": 0,
+        "model": null,
+        "error": null,
+        "started_at": 1776563430.253865,
+        "finished_at": 1776563430.2538939,
+        "metadata": {
+          "branch": "if_true",
+          "inner_step": "format"
+        }
+      }
+    ]
+  }
+}

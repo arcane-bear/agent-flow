@@ -1,0 +1,39 @@
+name: research-pipeline
+steps:
+  - name: research
+    type: llm
+    system: "You are a diligent researcher."
+    prompt: "Research the topic: {input}. Return 5 bullet points."
+    model: mock-llm
+
+  - name: extract
+    type: transform
+    transform: text_of
+    depends_on: [research]
+
+  - name: fan_out
+    type: parallel
+    depends_on: [extract]
+    branches:
+      - name: summarize
+        type: llm
+        prompt: "Summarize in two sentences: {input}"
+        model: mock-llm
+      - name: headlines
+        type: llm
+        prompt: "Turn this into three headlines: {input}"
+        model: mock-llm
+
+  - name: quality_gate
+    type: conditional
+    predicate: has_text
+    depends_on: [fan_out]
+    if_true:
+      name: format
+      type: llm
+      prompt: "Format as Markdown: {input}"
+      model: mock-llm
+    if_false:
+      name: fallback
+      type: transform
+      transform: identity
